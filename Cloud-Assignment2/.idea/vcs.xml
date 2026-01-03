@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/AvgWordLength/3065-avgwordlength" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ConsonantCount/3065-consonantcount" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/Monitoring/3065-monitoring" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/SymbolCount/3065-symbolcount" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/VowelCount" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/frontend/3065-frontend" vcs="Git" />
+  </component>
+</project>

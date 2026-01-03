@@ -1,0 +1,8 @@
+{
+  "wordcountURL":"http://127.0.0.1/",
+  "charcountURL":"http://127.0.0.1/",
+  "vowelcountURL":"http://127.0.0.1/",
+  "consonantcountURL":"http://127.0.0.1/",
+  "symbolcountURL":"http://127.0.0.1/",
+  "avgwordlengthURL":"http://127.0.0.1/"
+}

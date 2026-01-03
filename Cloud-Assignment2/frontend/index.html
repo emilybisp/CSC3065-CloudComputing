@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QUBeditotron3000</title>
+
+    <script type="text/javascript">
+
+/*
+        let wordcountURL = "http://wordcount.editor.qpc.qubcloud.uk";
+        let charcountURL = "http://charcount.editor.qpc.qubcloud.uk";
+        let vowelcountURL = "http://vowelcount.assignment2.qpc.qubcloud.uk";
+        let consonantcountURL = "http://consonantcount.assignment2.qpc.qubcloud.uk";
+        let symbolcountURL = "http://symbolcount.assignment2.qpc.qubcloud.uk";
+        let avgwordlengthURL = "http://avgwordlength.assignment2.qpc.qubcloud.uk";
+*/
+        const saveInputURL = "http://127.0.0.1/save_input";
+        const retrieveInputURL = "http://127.0.0.1/retrieve_input";
+
+        let wordcountURL = "http://127.0.0.1/";
+        let charcountURL = "http://127.0.0.1/";
+        let vowelcountURL = "http://127.0.0.1/";
+        let consonantcountURL = "http://127.0.0.1/";
+        let symbolcountURL = "http://127.0.0.1/";
+        let avgwordlengthURL = "http://127.0.0.1/";
+
+
+        function toggleButtons(disable) {
+            document.querySelectorAll('.operation').forEach(button => button.disabled = disable);
+        }
+
+        async function saveInput() {
+            const text = document.getElementById('content').value.trim();
+            const label = document.getElementById('label').value.trim();
+
+            if (!text || !label) {
+                alert("Both input and label are required.");
+                return;
+            }
+
+            toggleButtons(true);
+            try {
+                const response = await fetch(saveInputURL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text, label })
+                });
+
+                const data = await response.json();
+                if (!response.ok || data.error) {
+                    throw new Error(data.message || "Failed to save input.");
+                }
+
+                alert("Input saved successfully!");
+            } catch (error) {
+                alert(`Error saving input: ${error.message}`);
+            } finally {
+                toggleButtons(false);
+            }
+        }
+
+        async function retrieveInput() {
+            const label = document.getElementById('label').value.trim();
+
+            if (!label) {
+                alert("Label is required.");
+                return;
+            }
+
+            toggleButtons(true);
+            try {
+                const response = await fetch(`${retrieveInputURL}?label=${encodeURIComponent(label)}`);
+                const data = await response.json();
+
+                if (!response.ok || data.error) {
+                    throw new Error(data.message || "Failed to retrieve input.");
+                }
+
+                document.getElementById('content').value = data.text || "";
+                alert("Input retrieved successfully!");
+            } catch (error) {
+                alert(`Error retrieving input: ${error.message}`);
+            } finally {
+                toggleButtons(false);
+            }
+        }
+
+        async function makeRequest(url) {
+            toggleButtons(true);
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Error: ${response.status} ${response.statusText}`);
+                }
+                const data = await response.json();
+                if (data.error) {
+                    throw new Error(data.string || "An error occurred");
+                }
+                document.getElementById('output').value = data.answer;
+            } catch (error) {
+                alert(`Request failed: ${error.message}`);
+                document.getElementById('output').value = "Error!";
+            } finally {
+                toggleButtons(false);
+            }
+        }
+/*
+        async function Runproxy(funct) {
+            const text = document.getElementById('content').value.trim();
+            if (!text) {
+                alert("Input cannot be empty.");
+                return;
+            }
+            const url = `http://127.0.0.1:8080/?function=${encodeURIComponent(funct)}&string=${encodeURIComponent(text)}`;
+            await makeRequest(url);
+        }
+*/
+        async function Wordcount() {
+            const text = document.getElementById('content').value.trim();
+            if (!text) {
+                alert("Input cannot be empty.");
+                return;
+            }
+            const url = `${wordcountURL}/?string=${encodeURIComponent(text)}`;
+            await makeRequest(url);
+        }
+
+        async function Charcount() {
+            const text = document.getElementById('content').value.trim();
+            if (!text) {
+                alert("Input cannot be empty.");
+                return;
+            }
+            const url = `${charcountURL}/?string=${encodeURIComponent(text)}`;
+            await makeRequest(url);
+        }
+
+        async function Vowelcount() {
+            const text = document.getElementById('content').value.trim();
+            if (!text) {
+                alert("Input cannot be empty.");
+                return;
+            }
+            const url = `${vowelcountURL}/?string=${encodeURIComponent(text)}`;
+            await makeRequest(url);
+        }
+
+        async function Consonantcount() {
+            const text = document.getElementById('content').value.trim();
+            if (!text) {
+                alert("Input cannot be empty.");
+                return;
+            }
+            const url = `${consonantcountURL}/?string=${encodeURIComponent(text)}`;
+            await makeRequest(url);
+        }
+
+        async function Symbolcount() {
+            const text = document.getElementById('content').value.trim();
+            if (!text) {
+                alert("Input cannot be empty.");
+                return;
+            }
+            const url = `${symbolcountURL}/?string=${encodeURIComponent(text)}`;
+            await makeRequest(url);
+        }
+
+        async function Avgwordlength() {
+            const text = document.getElementById('content').value.trim();
+            if (!text) {
+                alert("Input cannot be empty.");
+                return;
+            }
+            const url = `${avgwordlengthURL}/?string=${encodeURIComponent(text)}`;
+            await makeRequest(url);
+        }
+    </script>
+
+    <style type="text/css">
+        body {
+            font-size: 150%;
+            font-family: monospace;
+        }
+
+        #logo {
+            font-family: Calibri, sans-serif;
+            font-weight: lighter;
+            color: #505050;
+            margin: 0.5em;
+        }
+
+        #editor {
+            text-align: center;
+            margin-top: 1em;
+        }
+
+        #output {
+            font-size: 100%;
+            padding: 0.2em;
+            margin: 0.2em;
+            font-family: monospace;
+            letter-spacing: 0.1em;
+        }
+
+        #content {
+            font-size: 100%;
+            padding: 0.2em;
+            margin: 0.2em;
+            font-family: monospace;
+            letter-spacing: 0.1em;
+        }
+
+        .operation {
+            border: solid #d0d0d0 1px;
+            background-color: #f0f0f0;
+            padding: 1.5em;
+            margin: 1em;
+            width: 14em;
+        }
+
+        .operation:disabled {
+            background-color: #d0d0d0;
+            color: #888;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div id="editor">
+        <div id="logo">QUBeditotron3000</div>
+        <div>
+            <textarea rows="5" cols="40" id="content">It was the best of cloud, it was the worst of cloud...</textarea>
+        </div>
+        <div>
+            <input type="text" id="label" placeholder="Label" />
+        </div>
+        <div>
+            <input type="text" id="output" readonly="1" value="" />
+        </div>
+        <div>
+            <button class="operation" onclick="saveInput()">Save Input</button>
+            <button class="operation" onclick="retrieveInput()">Retrieve Input</button>
+        </div>
+        <div>
+            <button class="operation" onclick="Wordcount();">Word Count</button>
+            <button class="operation" onclick="Charcount();">Character Count</button>
+        </div>
+        <div>
+            <button class="operation" onclick="Vowelcount()">Vowel Count</button>
+            <button class="operation" onclick="Consonantcount()">Consonant Count</button>
+        </div>
+        <div>
+            <button class="operation" onclick="Symbolcount()">Symbol Count</button>
+            <button class="operation" onclick="Avgwordlength()">Average Word Length</button>
+        </div>
+    </div>
+</body>
+</html>

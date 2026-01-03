@@ -1,0 +1,66 @@
+Test for Word Count with no parameters failed
+Output:{'error': True, 'string': 'Missing parameters - must have a string', 'answer': 0}
+
+Test for Word Count with empty string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '0'}
+
+Test for Word Count with valid string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '6'}
+
+Duration for Word Count test: 0.01769852638244629
+
+Test for Character Count with no parameters failed
+Output:{'error': True, 'string': 'Missing parameters - must have a string', 'answer': 0}
+
+Test for Character Count with empty string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '0'}
+
+Test for Character Count with valid string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '6'}
+
+Duration for Character Count test: 0.013501644134521484
+
+Test for Vowel Count with no parameters failed
+Output:{'error': True, 'string': 'Missing parameters - must have a string', 'answer': 0}
+
+Test for Vowel Count with empty string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '0'}
+
+Test for Vowel Count with valid string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '6'}
+
+Duration for Vowel Count test: 0.012499094009399414
+
+Test for Consonant Count with no parameters failed
+Output:{'error': True, 'string': 'Missing parameters - must have a string', 'answer': 0}
+
+Test for Consonant Count with empty string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '0'}
+
+Test for Consonant Count with valid string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '6'}
+
+Duration for Consonant Count test: 0.012999534606933594
+
+Test for Symbol Count with no parameters failed
+Output:{'error': True, 'string': 'Missing parameters - must have a string', 'answer': 0}
+
+Test for Symbol Count with empty string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '0'}
+
+Test for Symbol Count with valid string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '6'}
+
+Duration for Symbol Count test: 0.012005090713500977
+
+Test for Average Word Count with no parameters failed
+Output:{'error': True, 'string': 'Missing parameters - must have a string', 'answer': 0}
+
+Test for Average Word Count with empty string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '0'}
+
+Test for Average Word Count with valid string parameter was successful
+Output:{'error': False, 'string': '', 'answer': '10'}
+
+Duration for Average Word Count test: 0.01749587059020996
+
